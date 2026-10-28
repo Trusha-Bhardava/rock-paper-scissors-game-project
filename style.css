@@ -1,72 +1,98 @@
-*{
-    margin: 4;
-    padding: 8;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
     text-align: center;
-    background-color: pink;
+    background-color: #f0f4f8;
 }
 
-h1
-{
-    background-color: rgb(41, 143, 171);
-    color:white;
-    height:4rem;
-    line-height: 4rem;
+h1 {
+    background-color: #081b31;
+    color: white;
+    padding: 25px;
 }
 
-.choice
-{
-    height: 300px;
-    width: 400px;
-   
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 50px 0;
 }
 
-.choice:hover
-{
-    opacity: 0.5;
+.choice {
+    height: 110px;
+    width: 110px;
+    border-radius: 50%;
+    border: none;
+    font-size: 50px;
+    cursor: pointer;
+    background-color: #dbeafe;
+    transition: transform 0.2s;
+}
+
+.choice:hover {
+    transform: scale(1.1);
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-bottom: 35px;
+}
+
+.score-board p:first-child {
+    font-size: 45px;
+    font-weight: bold;
+}
+
+.score-board p:last-child {
+    font-size: 20px;
+}
+
+#msg-container {
+    display: inline-block;
+    background-color: #081b31;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 18px;
+    margin: 10px;
+}
+
+#reset-btn {
+    display: block;
+    margin: 25px auto;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #dc3545;
+    color: white;
+    font-size: 16px;
     cursor: pointer;
 }
-    
-img
-{
-    height: 250px;
-    width: 200px;
-    border-radius: 20%;
+
+#reset-btn:hover {
+    background-color: #b02a37;
 }
 
-.choices
-{
-    display: flex;
-    justify-content: center;
-    gap: 4rem;
-    margin-top: 50px;
-}
+@media (max-width: 450px) {
+    .choice {
+        height: 80px;
+        width: 80px;
+        font-size: 35px;
+    }
 
-.score-board
-{
-    display: flex;
-    justify-content: center;
-    font-size: 2rem;
-    margin-top: 180px;
-    gap: 7rem;
-}
+    .choices {
+        gap: 15px;
+    }
 
-#user-score, #computer-score
-{
-    font-size: 5rem;
-}
-
-.msg
-{
-     margin-top: 3rem;
-}
-
-#msg-container
-{
-    background-color: green;
-    color:wheat;
-    height: 4rem;
-    font-size: 40px;
-    display: inline;
-    padding: 1rem;
-    border-radius: 1rem;
+    .score-board {
+        gap: 50px;
+    }
 }

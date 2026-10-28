@@ -1,40 +1,38 @@
-    <html>
-        <head>
-            <title>
-            Rock-paper-scissior
-            </title>
-            <link rel="stylesheet" href="style.css">
-        </head>
-        <body>
-           
-            <h1>  Rock-paper-scissior Game </h1>
-            <div class="choices" id="rock">
-                <div class="choice" >
-                    <img src="rock.png">
-                </div>
-                  <div class="choice" id="paper">
-                    <img src="paper.png">
-                </div>
-                  <div class="choice" id=""scissors>
-                    <img src="scissors.png">
-                </div>
-            </div>
 
-            <div class="score-board">
-                <div class="score">
-                    <p id="user-score">0</p>
-                    <p>you</p>
-                </div>
-                <div class="score">
-                    <p id="computer-score">0</p>
-                    <p>computer</p>
-                </div>
-            </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
 
-            <div class="msg">
-                    <p id="msg-container"> play your move</p>
-            </div>
-             <script src="script.js"></script>
-        </body>
+    <h1>Rock Paper Scissors</h1>
 
-    </html>
+    <div class="choices">
+        <button class="choice" id="rock">✊</button>
+        <button class="choice" id="paper">✋</button>
+        <button class="choice" id="scissor">✌️</button>
+    </div>
+
+    <div class="score-board">
+        <div>
+            <p id="user-score">0</p>
+            <p>You</p>
+        </div>
+
+        <div>
+            <p id="computer-score">0</p>
+            <p>Computer</p>
+        </div>
+    </div>
+
+    <p id="msg-container">Play your move</p>
+
+    <button id="reset-btn">Reset Game</button>
+
+</body>
+</html>
