@@ -4,35 +4,237 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+
+    <title>RPS Arena | Rock Paper Scissors</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/style.css">
 </head>
-<body>
 
-    <h1>Rock Paper Scissors</h1>
+<body class="min-h-screen bg-[#080b18] font-[Inter] text-center text-white">
 
-    <div class="choices">
-        <button class="choice" id="rock">✊</button>
-        <button class="choice" id="paper">✋</button>
-        <button class="choice" id="scissor">✌️</button>
+    <!-- Background Effects -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+        <div class="absolute -left-40 -top-40 h-96 w-96 animate-float rounded-full bg-blue-600/20 blur-3xl"></div>
+        <div class="absolute right-[-10rem] top-1/3 h-96 w-96 animate-float rounded-full bg-purple-600/20 blur-3xl"></div>
     </div>
 
-    <div class="score-board">
-        <div>
-            <p id="user-score">0</p>
-            <p>You</p>
-        </div>
+    <!-- Main Container -->
+    <main class="relative z-10 mx-auto min-h-screen w-full max-w-4xl px-4 py-4 sm:px-8 sm:py-5">
 
-        <div>
-            <p id="computer-score">0</p>
-            <p>Computer</p>
-        </div>
-    </div>
+        <!-- Navbar -->
+        <header class="page-enter delay-1 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-5 py-3 shadow-lg backdrop-blur-xl">
 
-    <p id="msg-container">Play your move</p>
+            <div class="flex items-center gap-3">
+                <span class="text-3xl text-cyan-400">✦</span>
 
-    <button id="reset-btn">Reset Game</button>
+                <h1 class="font-[Orbitron] text-xl font-bold tracking-wider text-white sm:text-2xl">
+                    RPS <span class="text-cyan-400">ARENA</span>
+                </h1>
+            </div>
+
+            <button
+                type="button"
+                id="sound-toggle"
+                aria-label="Toggle sound"
+                class="rounded-xl border border-white/10 bg-purple-600 px-3 py-2 text-white transition-colors hover:bg-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-400 sm:px-4"
+            >
+                🔊
+            </button>
+
+        </header>
+
+        <!-- Hero Section -->
+        <section class="page-enter delay-2 mx-auto mb-6 mt-7 max-w-2xl">
+
+            <span class="inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-cyan-300">
+                ✦ BATTLE ARENA
+            </span>
+
+            <h2 class="mt-4 font-[Orbitron] text-3xl font-extrabold leading-tight sm:text-5xl">
+                Rock Paper
+                <span class="text-cyan-400">Scissors</span>
+            </h2>
+
+            <p class="mt-2 text-sm text-gray-400 sm:text-base">
+                Make your move. Beat the algorithm.
+            </p>
+
+        </section>
+
+        <!-- Scoreboard -->
+        <section class="page-enter delay-3 mx-auto mb-6 grid max-w-3xl grid-cols-3 gap-3 sm:gap-5">
+
+            <div class="rounded-2xl border border-cyan-400/20 bg-white/5 p-3 shadow-lg sm:p-5">
+                <span class="text-[10px] font-semibold tracking-widest text-gray-400 sm:text-xs">
+                    YOUR WINS
+                </span>
+
+                <h3 id="player-score" class="mt-2 font-[Orbitron] text-2xl font-bold text-cyan-400 sm:text-4xl">
+                    0
+                </h3>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-3 shadow-lg sm:p-5">
+                <span class="text-[10px] font-semibold tracking-widest text-gray-400 sm:text-xs">
+                    DRAWS
+                </span>
+
+                <h3 id="draw-score" class="mt-2 font-[Orbitron] text-2xl font-bold text-white sm:text-4xl">
+                    0
+                </h3>
+            </div>
+
+            <div class="rounded-2xl border border-purple-400/20 bg-white/5 p-3 shadow-lg sm:p-5">
+                <span class="text-[10px] font-semibold tracking-widest text-gray-400 sm:text-xs">
+                    BOT WINS
+                </span>
+
+                <h3 id="computer-score" class="mt-2 font-[Orbitron] text-2xl font-bold text-purple-400 sm:text-4xl">
+                    0
+                </h3>
+            </div>
+
+        </section>
+
+        <!-- Game Arena -->
+        <section class="page-enter delay-4 mx-auto mb-6 grid max-w-2xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-6">
+
+            <!-- Player -->
+            <div class="rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-3 sm:p-5">
+
+                <div class="mb-3 flex items-center justify-center gap-2 text-xs font-bold tracking-widest text-cyan-300 sm:mb-4 sm:text-sm">
+                    <span>👤</span>
+                    <span>YOU</span>
+                </div>
+
+                <div id="player-choice" class="flex aspect-square items-center justify-center rounded-2xl border border-cyan-400/20 bg-[#10172b] text-4xl sm:text-6xl">
+                    <span>?</span>
+                </div>
+
+                <p class="mt-3 text-[9px] font-semibold tracking-widest text-gray-400 sm:text-xs">
+                    YOUR MOVE
+                </p>
+
+            </div>
+
+            <!-- Versus -->
+            <div class="font-[Orbitron] text-xs font-extrabold text-purple-400 sm:text-xl">
+                VS
+            </div>
+
+            <!-- Computer -->
+            <div class="rounded-2xl border border-purple-400/20 bg-purple-400/5 p-3 sm:p-5">
+
+                <div class="mb-3 flex items-center justify-center gap-2 text-xs font-bold tracking-widest text-purple-300 sm:mb-4 sm:text-sm">
+                    <span>🤖</span>
+                    <span>COMPUTER</span>
+                </div>
+
+                <div id="computer-choice" class="flex aspect-square items-center justify-center rounded-2xl border border-purple-400/20 bg-[#10172b] text-4xl sm:text-6xl">
+                    <span>?</span>
+                </div>
+
+                <p class="mt-3 text-[9px] font-semibold tracking-widest text-gray-400 sm:text-xs">
+                    BOT MOVE
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Result Message -->
+        <section id="battle-result" class="page-enter delay-5 mx-auto mb-6 max-w-2xl rounded-2xl border border-white/10 bg-white/5 px-5 py-4 backdrop-blur-lg">
+
+            <h3 id="result-message" class="font-[Orbitron] text-base font-bold sm:text-lg">
+                READY TO BATTLE?
+            </h3>
+
+            <p id="result-description" class="mt-2 text-xs text-gray-400 sm:text-sm">
+                Choose your weapon and challenge the computer.
+            </p>
+
+        </section>
+
+        <!-- Choice Buttons -->
+        <section class="page-enter delay-6 mx-auto mb-6 max-w-3xl">
+
+            <p class="mb-3 text-xs font-bold tracking-[0.2em] text-gray-400">
+                CHOOSE YOUR WEAPON
+            </p>
+
+            <div class="grid grid-cols-3 gap-2 sm:gap-4">
+
+                <button
+                    type="button"
+                    class="choice-btn weapon-card group rounded-2xl border border-white/10 bg-white/5 p-3 transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400/50 hover:bg-cyan-400/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 sm:p-5"
+                    data-choice="rock"
+                >
+                    <span class="choice-icon block text-3xl sm:text-5xl">✊</span>
+                    <span class="choice-name mt-2 block font-[Orbitron] text-xs font-bold tracking-wider text-white sm:mt-3 sm:text-sm">ROCK</span>
+                    <span class="choice-desc mt-1 block text-[10px] text-gray-400 sm:text-xs">Crushes Scissors</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="choice-btn weapon-card group rounded-2xl border border-white/10 bg-white/5 p-3 transition-all duration-300 hover:-translate-y-2 hover:border-purple-400/50 hover:bg-purple-400/10 focus:outline-none focus:ring-2 focus:ring-purple-400 sm:p-5"
+                    data-choice="paper"
+                >
+                    <span class="choice-icon block text-3xl sm:text-5xl">✋</span>
+                    <span class="choice-name mt-2 block font-[Orbitron] text-xs font-bold tracking-wider text-white sm:mt-3 sm:text-sm">PAPER</span>
+                    <span class="choice-desc mt-1 block text-[10px] text-gray-400 sm:text-xs">Covers Rock</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="choice-btn weapon-card group rounded-2xl border border-white/10 bg-white/5 p-3 transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400/50 hover:bg-cyan-400/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 sm:p-5"
+                    data-choice="scissors"
+                >
+                    <span class="choice-icon block text-3xl sm:text-5xl">✌️</span>
+                    <span class="choice-name mt-2 block font-[Orbitron] text-xs font-bold tracking-wider text-white sm:mt-3 sm:text-sm">SCISSORS</span>
+                    <span class="choice-desc mt-1 block text-[10px] text-gray-400 sm:text-xs">Cuts Paper</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Game Controls -->
+        <section class="mb-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+
+            <button
+                type="button"
+                id="restart-btn"
+                class="rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-purple-500/20 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            >
+                ↻ RESTART GAME
+            </button>
+
+            <p class="text-xs font-semibold tracking-widest text-gray-400">
+                ROUND <span id="round-number" class="ml-1 text-white">0</span>
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-white/10 py-4">
+
+            <p class="text-[10px] font-semibold tracking-[0.2em] text-gray-500 sm:text-xs">
+                RPS ARENA <span class="text-cyan-400">•</span> BUILT FOR THE NEXT GENERATION
+            </p>
+
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="./script.js"></script>
 
 </body>
 </html>
