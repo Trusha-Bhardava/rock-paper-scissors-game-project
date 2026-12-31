@@ -1,79 +1,114 @@
-# ✊ Rock Paper Scissors Game
+# ✊ RPS Arena – Rock Paper Scissors
 
-## 📌 About the Project
+A modern and interactive Rock Paper Scissors game built using HTML, Tailwind CSS, and JavaScript.
 
-Rock Paper Scissors is a simple and interactive browser game built using HTML, CSS, and JavaScript. Players compete against the computer by choosing Rock, Paper, or Scissors.
+## 🚀 Live Demo
 
-The computer randomly selects its move, and the game determines the winner based on the rules. The scores are updated after each round, and the game ends when either the player or the computer reaches 5 points.
+[Play RPS Arena](YOUR_LIVE_DEMO_LINK)
+
+## 📸 Project Preview
+
+<!-- Add your project screenshot here -->
+![RPS Arena Preview](./assets/images/rps-arena-preview.png)
 
 ## ✨ Features
 
-- Play against the computer.
-- Choose Rock, Paper, or Scissors.
-- Computer generates a random choice for every round.
-- Automatically detects wins, losses, and draws.
-- Tracks the player's and computer's scores.
-- Displays different messages for wins, losses, and draws.
-- Ends the game when either side reaches 5 points.
-- Reset button to restart the game.
-- Responsive layout for different screen sizes.
+- Interactive Rock Paper Scissors gameplay.
+- Player vs Computer mode.
+- Real-time score tracking.
+- Round counter.
+- Game restart functionality.
+- Responsive design for desktop, tablet, and mobile.
+- Modern dark neon gaming interface.
+- Tailwind CSS utility-based styling.
+- Hover effects and CSS animations.
 
 ## 🛠️ Technologies Used
 
-- **HTML5** — Structures the game interface and buttons.
-- **CSS3** — Styles the game and makes the layout responsive.
-- **JavaScript** — Handles game rules, random choices, score tracking, and game controls.
+- HTML5 – Website structure.
+- Tailwind CSS – Responsive UI and styling.
+- CSS3 – Custom animations and visual effects.
+- JavaScript – Game logic and DOM manipulation.
+- Vite – Development server and build tool.
+- Git & GitHub – Version control.
 
-## 🚀 How to Run the Project
+## 📂 Project Structure
 
-1. Download or clone the project repository.
-2. Open the project folder.
-3. Make sure the folder contains these files:
-   - `index.html`
-   - `style.css`
-   - `script.js`
-4. Open `index.html` in your web browser.
-5. Click Rock, Paper, or Scissors to start playing.
+```text
+rps-arena/
+│
+├── index.html
+├── style.css
+├── script.js
+├── package.json
+├── package-lock.json
+├── assets/
+│   ├── images/
+│   └── sounds/
+│
+└── README.md
+```
 
-No additional installation is required.
+## 💻 Run Locally
 
-## 🎮 Game Rules
+### 1. Clone the repository
 
-| Your Choice | Computer's Choice | Result |
-|---|---|---|
-| Rock | Scissors | You win |
-| Paper | Rock | You win |
-| Scissors | Paper | You win |
-| Same choice | Same choice | Draw |
-| Any other combination | — | Computer wins |
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-The first player to reach **5 points** wins the game.
+### 2. Open the project folder
 
-## 🧠 Concepts Learned
+```bash
+cd rps-arena
+```
 
-- Selecting HTML elements using `querySelector()` and `querySelectorAll()`.
-- Handling button clicks with `addEventListener()`.
-- Generating random choices using `Math.random()` and `Math.floor()`.
-- Writing reusable functions.
-- Using `if-else` conditional statements.
-- Comparing strings and implementing game rules.
-- Updating webpage content using `innerText` and `innerHTML`.
-- Updating scores using variables.
-- Changing styles dynamically with JavaScript.
-- Resetting game state and preventing moves after the game ends.
+### 3. Install dependencies
 
-## 🔮 Future Improvements
+```bash
+npm install
+```
 
-- Add sound effects for wins, losses, and draws.
-- Add animations for player choices.
-- Store the highest score using `localStorage`.
-- Add a game history section.
-- Improve the design with additional visual effects.
+### 4. Start the development server
 
-## 👨‍💻 Author
+```bash
+npm run dev
+```
 
-Developed as a beginner JavaScript project to practice DOM manipulation, event handling, conditional logic, and interactive web development.
+Open the local URL shown in your terminal.
+
+### 5. Build for production
+
+```bash
+npm run build
+```
+
+## 🎮 How to Play
+
+1. Open RPS Arena.
+2. Choose Rock, Paper, or Scissors.
+3. The computer randomly selects its move.
+4. The game displays the result.
+5. Scores and round count update as you play.
+6. Click Restart Game to start again.
+
+## 📚 What I Learned
+
+- Building interactive web applications.
+- Using Tailwind CSS utility classes.
+- Creating responsive layouts.
+- Applying CSS transitions, hover effects, and animations.
+- Manipulating the DOM using JavaScript.
+- Managing project dependencies using npm and Vite.
+- Using Git and GitHub for version control.
+
+## 👩‍💻 Author
+
+**Your Name**
+
+- GitHub: [Your GitHub Profile](YOUR_GITHUB_PROFILE_URL)
+- Portfolio: [Your Portfolio](YOUR_PORTFOLIO_URL)
 
 ---
 
-⭐ If you like this project, consider giving the repository a star!
+⭐ If you like this project, consider giving it a star!
