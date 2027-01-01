@@ -1,9 +1,6 @@
-
 "use strict";
 
-// =====================================
 // 1. DOM ELEMENTS
-// =====================================
 
 const playerScoreElement = document.getElementById("player-score");
 const computerScoreElement = document.getElementById("computer-score");
@@ -22,11 +19,7 @@ const restartButton = document.getElementById("restart-btn");
 
 const soundToggleButton = document.getElementById("sound-toggle");
 
-
-
-// =====================================
 // 2. GAME DATA
-// =====================================
 
 const choices = ["rock", "paper", "scissors"];
 
@@ -45,9 +38,8 @@ let soundEnabled = true;
 let gameOver = false;
 
 
-// =====================================
 // 3. LOAD SAVED DATA
-// =====================================
+
 
 function loadGameData() {
     try {
@@ -81,10 +73,7 @@ function loadGameData() {
     }
 }
 
-
-// =====================================
 // 4. SAVE GAME DATA
-// =====================================
 
 function saveGameData() {
     const data = {
@@ -100,10 +89,7 @@ function saveGameData() {
     }
 }
 
-
-// =====================================
 // 5. COMPUTER CHOICE
-// =====================================
 
 function getComputerChoice() {
     const randomIndex = Math.floor(Math.random() * choices.length);
@@ -111,10 +97,7 @@ function getComputerChoice() {
     return choices[randomIndex];
 }
 
-
-// =====================================
 // 6. DETERMINE WINNER
-// =====================================
 
 function getWinner(player, computer) {
     if (player === computer) {
@@ -132,10 +115,7 @@ function getWinner(player, computer) {
     return "computer";
 }
 
-
-// =====================================
 // 7. UPDATE SCOREBOARD
-// =====================================
 
 function updateScoreboard() {
     playerScoreElement.textContent = playerScore;
@@ -145,20 +125,14 @@ function updateScoreboard() {
     roundNumberElement.textContent = roundNumber;
 }
 
-
-// =====================================
 // 8. DISPLAY CHOICES
-// =====================================
 
 function displayChoices(player, computer) {
     playerChoiceElement.textContent = choiceEmojis[player];
     computerChoiceElement.textContent = choiceEmojis[computer];
 }
 
-
-// =====================================
 // 9. RESULT MESSAGE
-// =====================================
 
 function showResult(winner, player, computer) {
     if (winner === "player") {
@@ -188,18 +162,15 @@ function showResult(winner, player, computer) {
 }
 
 
-// =====================================
 // 10. CAPITALIZE WORD
-// =====================================
 
 function capitalize(word) {
     return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
 
-// =====================================
 // 11. PLAY SOUND
-// =====================================
+
 
 function playSound(frequency = 440) {
     if (!soundEnabled) return;
@@ -242,9 +213,7 @@ function playSound(frequency = 440) {
 }
 
 
-// =====================================
 // 12. PLAY GAME
-// =====================================
 
 function playGame(playerChoice) {
     if (gameOver) return;
@@ -290,10 +259,7 @@ function playGame(playerChoice) {
     saveGameData();
 }
 
-
-// =====================================
 // 13. BEST OF FIVE
-// =====================================
 
 function checkMatchWinner() {
     if (playerScore === 3) {
@@ -325,9 +291,8 @@ function checkMatchWinner() {
 }
 
 
-// =====================================
 // 14. RESTART GAME
-// =====================================
+
 
 function restartGame() {
     playerScore = 0;
@@ -357,10 +322,8 @@ function restartGame() {
     saveGameData();
 }
 
-
-// =====================================
 // 15. SOUND TOGGLE
-// =====================================
+
 
 function toggleSound() {
     soundEnabled = !soundEnabled;
@@ -378,9 +341,8 @@ function toggleSound() {
 }
 
 
-// =====================================
 // 16. THEME TOGGLE
-// =====================================
+
 
 function toggleTheme() {
     document.body.classList.toggle("light-theme");
@@ -393,10 +355,7 @@ function toggleTheme() {
 }
 
 
-// =====================================
 // 17. EVENT LISTENERS
-// =====================================
-
 // All three choice buttons use the same handler
 
 choiceButtons.forEach(button => {
@@ -412,11 +371,7 @@ restartButton.addEventListener("click", restartGame);
 soundToggleButton.addEventListener("click", toggleSound);
 
 
-
-// =====================================
 // 18. INITIALIZE GAME
-// =====================================
-
 loadGameData();
 updateScoreboard();
 
