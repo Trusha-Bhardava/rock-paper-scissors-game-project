@@ -155,21 +155,13 @@ function showResult(winner, player, computer) {
 
     // Restart the result animation
     resultMessageElement.classList.remove("animate-result-pop");
-
-    void resultMessageElement.offsetWidth;
-
     resultMessageElement.classList.add("animate-result-pop");
 }
 
 
-// 10. CAPITALIZE WORD
-
-function capitalize(word) {
-    return word.charAt(0).toUpperCase() + word.slice(1);
-}
 
 
-// 11. PLAY SOUND
+// 10. PLAY SOUND
 
 
 function playSound(frequency = 440) {
@@ -212,8 +204,7 @@ function playSound(frequency = 440) {
     }
 }
 
-
-// 12. PLAY GAME
+// 11. PLAY GAME
 
 function playGame(playerChoice) {
     if (gameOver) return;
@@ -259,7 +250,7 @@ function playGame(playerChoice) {
     saveGameData();
 }
 
-// 13. BEST OF FIVE
+// 12. BEST OF FIVE
 
 function checkMatchWinner() {
     if (playerScore === 3) {
@@ -291,7 +282,7 @@ function checkMatchWinner() {
 }
 
 
-// 14. RESTART GAME
+// 13. RESTART GAME
 
 
 function restartGame() {
@@ -322,8 +313,7 @@ function restartGame() {
     saveGameData();
 }
 
-// 15. SOUND TOGGLE
-
+// 14. SOUND TOGGLE
 
 function toggleSound() {
     soundEnabled = !soundEnabled;
@@ -340,24 +330,9 @@ function toggleSound() {
     }
 }
 
+// 15. EVENT LISTENERS
 
-// 16. THEME TOGGLE
-
-
-function toggleTheme() {
-    document.body.classList.toggle("light-theme");
-
-    const lightThemeEnabled =
-        document.body.classList.contains("light-theme");
-
-    themeToggleButton.textContent =
-        lightThemeEnabled ? "🌙" : "☀️";
-}
-
-
-// 17. EVENT LISTENERS
 // All three choice buttons use the same handler
-
 choiceButtons.forEach(button => {
     button.addEventListener("click", () => {
         const playerChoice = button.dataset.choice;
@@ -371,7 +346,7 @@ restartButton.addEventListener("click", restartGame);
 soundToggleButton.addEventListener("click", toggleSound);
 
 
-// 18. INITIALIZE GAME
+// 16. INITIALIZE GAME
 loadGameData();
 updateScoreboard();
 
